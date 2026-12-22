@@ -1,4 +1,4 @@
-name: build
+name: Build
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
 uses: actions/checkout@v4
 
@@ -18,5 +19,5 @@ java-version: '25'
 uses: gradle/actions/setup-gradle@v4
 
 name: Build Minecraft Mod
-working-directory: ./chimi_v6b
+working-directory: ./chimi_v6
 run: gradle build
