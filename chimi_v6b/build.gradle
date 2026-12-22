@@ -1,26 +1,25 @@
-plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17.20'
-}
+name: Build
 
-version = project.mod_version
-group = 'com.chimi'
-base { archivesName = 'chimis-menu' }
+on:
+  push:
+  workflow_dispatch:
 
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+name: Checkout
+uses: actions/checkout@v4
 
-processResources {
-    inputs.property "version", project.version
-    filesMatching("fabric.mod.json") { expand "version": inputs.properties.version }
-}
+name: Setup Java
+uses: actions/setup-java@v4
+with:
+distribution: temurin
+java-version: '25'
 
-tasks.withType(JavaCompile).configureEach { options.release = 25 }
+name: Setup Gradle
+uses: gradle/actions/setup-gradle@v4
 
-java {
-    withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-}
+name: Build Minecraft Mod
+working-directory: ./chimi_v6b
+run: gradle build
